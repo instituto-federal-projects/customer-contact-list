@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "linkedList.h"
 
- void showMenu(){
+ int showMenu(){
 
     printf("\n\n ----- Welcome to the list of contact customer from our company -------");
     printf("\n the following options are what you can do in this program. Please select an option, writing its respective number\n\n");
@@ -14,7 +14,7 @@
     printf("\n option (6): remove customer");
     printf("\n option (7): save and exit");
 
-    selectOption();
+    return selectOption();
 
     }
 
@@ -54,7 +54,24 @@ int selectOption(void) {
     }
 
 
-    switch(selectedOptionNumber){
+    return selectedOptionNumber;
+
+}
+
+
+
+int main() {
+
+    LinkedList *list = NULL;
+    list = loadPreexistingList("contacts.dat");
+
+    printf(list == NULL ? "\nList is empty.\n" : "\nList loaded successfully.\n");
+
+
+    int option = showMenu();
+
+
+    switch(option){
    case 1:
      printf("\n option (1): insert customer's contact");
      break;
@@ -62,9 +79,8 @@ int selectOption(void) {
      printf("\n option (2): show all customers contacts");
      break;
    case 3:
-     printf("\n option (3): search by ID");
+     searchById(list);
      break;
-
    case 4:
      printf("\n option (4): search by name");
      break;
@@ -82,21 +98,6 @@ int selectOption(void) {
      break;
 
     }
-}
-
-
-
-int main() {
-
-    showMenu();
-
-
-    LinkedList *list = NULL;
-    list = loadPreexistingList("contacts.dat");
-
-    printf(list == NULL ? "\nList is empty.\n" : "\nList loaded successfully.\n");
-
-
 
     return 0;
 }

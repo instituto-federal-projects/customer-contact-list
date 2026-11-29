@@ -11,3 +11,7 @@ typedef struct customer {
 typedef struct node* LinkedList;
 
 LinkedList *loadPreexistingList(const char *filename);
+
+void showOneCustomer(Customer customer);
+
+void searchById();

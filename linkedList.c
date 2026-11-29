@@ -54,3 +54,45 @@ LinkedList *loadPreexistingList(const char *filename) {
 
     return list;
 }
+
+
+void searchById(LinkedList *list){
+
+    if(list == NULL){
+        exit(EXIT_FAILURE);
+    }
+
+    int searchedId;
+    printf("\n Please digit a id to search an user in our database:");
+    scanf("%d", &searchedId);
+
+    Node *no = *list;
+
+    while(no != NULL && no->data.code != searchedId ){
+        no = no->next;
+    }
+    if(no == NULL){
+        printf("\n Unfortunately we can't find the user with the code that you have written. Please digit a different code");
+        return;
+    }
+    else{
+        printf("\n user found");
+        showOneCustomer(no->data);
+        return;
+    }
+
+
+}
+
+
+void showOneCustomer(Customer customer){
+
+    printf("\n\n--- details from the user (%d)", customer.code);
+    printf("\n user's name: %s", customer.name);
+    printf("\n user's cellphone: %s", customer.cellphone);
+    printf("\n user's company: %s", customer.company);
+    printf("\n user's department: %s", customer.department);
+    printf("\n user's email: %s", customer.email);
+    printf("\n user's telephone: %s", customer.telephone);
+
+}
