@@ -16,7 +16,7 @@ LinkedList *loadPreexistingList(const char *filename) {
     LinkedList *list = malloc(sizeof(LinkedList));
 
     if (list == NULL) {
-        fclose(file);
+        if (file != NULL) fclose(file);
         exit(EXIT_FAILURE);
     }
 
