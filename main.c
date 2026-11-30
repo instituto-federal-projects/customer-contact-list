@@ -82,13 +82,13 @@ int main() {
      printf("\n option (2): show all customers contacts\n");
      break;
    case 3:
-     searchUserById(list);
+     searchCustomerById(list);
      break;
    case 4:
-     searchUsersByName(list);
+     searchCustomersByName(list);
      break;
    case 5:
-      printf("\n option (5): edit customer\n");
+      editCustomer(list);
       break;
    case 6:
      printf("\n option (6): remove customer\n");

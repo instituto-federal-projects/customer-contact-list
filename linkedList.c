@@ -5,7 +5,6 @@
 #include "myStringLib.h"
 
 
-
 struct node {
     Customer data;
     struct node *next;
@@ -60,14 +59,14 @@ LinkedList *loadPreexistingList(const char *filename) {
 }
 
 
-void searchUserById(LinkedList *list){
+LinkedList* searchCustomerById(LinkedList *list){
 
     if(list == NULL){
         exit(EXIT_FAILURE);
     }
 
     int searchedId;
-    printf("\n Please digit a id to search an user in our database:");
+    printf("\n Please digit an id to search the user in our database:");
     scanf("%d", &searchedId);
     getchar();
 
@@ -78,19 +77,19 @@ void searchUserById(LinkedList *list){
     }
     if(no == NULL){
         printf("\n Unfortunately we can't find the user with the code that you have just written. Please digit a different code\n\n");
-        return;
+        return NULL;
     }
     else{
         printf("\n user found");
         showOneCustomer(no->data);
-        return;
+        return no;
     }
 
 
 }
 
 
-void searchUsersByName(LinkedList *list){
+void searchCustomersByName(LinkedList *list){
    if(list == NULL){
         exit(EXIT_FAILURE);
     };
@@ -129,21 +128,33 @@ void searchUsersByName(LinkedList *list){
    }
 
    if(counter == 0){
-    printf("\nWe didn't find any user with this name :( \n\n");
+    printf("\nWe didn't find any customer with this name :( \n\n");
     return;
    }
 }
 
 
+ void editCustomer(LinkedList *list){
+
+   LinkedList userFound = searchCustomerById(list);
+
+   if(userFound != NULL){
+        // Igor please put the dialog that you are gonna create here :)
+    printf("\n\nDo you have sure that you want to update this customer?");
+    printf("please digit 0 for no and 1 for yes");
+   };
+
+ }
+
 
 void showOneCustomer(Customer customer){
 
-    printf("\n\n--- details from the user (%d)", customer.code);
-    printf("\n user's name: %s", customer.name);
-    printf("\n user's cellphone: %s", customer.cellphone);
-    printf("\n user's company: %s", customer.company);
-    printf("\n user's department: %s", customer.department);
-    printf("\n user's email: %s", customer.email);
-    printf("\n user's telephone: %s", customer.telephone);
+    printf("\n\n--- details from the customer (%d)", customer.code);
+    printf("\n customer's name: %s", customer.name);
+    printf("\n customer's cellphone: %s", customer.cellphone);
+    printf("\n customer's company: %s", customer.company);
+    printf("\n customer's department: %s", customer.department);
+    printf("\n customer's email: %s", customer.email);
+    printf("\n customer's telephone: %s", customer.telephone);
 
 }
