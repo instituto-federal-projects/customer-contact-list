@@ -21,3 +21,5 @@ void searchCustomersByName(LinkedList *list);
 void editCustomer(LinkedList *list);
 
 void insertOrdered(LinkedList *list, Customer customer);
+
+void listAllCustomers(LinkedList *list);

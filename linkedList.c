@@ -13,6 +13,7 @@ struct node {
 typedef struct node Node;
 
 void persistListToFile(Node *list, const char *filename);
+bool isDuplicateCode(Node *currentNode, int code);
 
 LinkedList *loadPreexistingList(const char *filename) {
     FILE *file = fopen(filename, "rb");
@@ -177,7 +178,7 @@ void insertOrdered(LinkedList *list, Customer customer) {
         current = current->next;
     }
 
-    if (current != NULL && current->data.code == customer.code) {
+    if (isDuplicateCode(current, customer.code)) {
         printf("Customer with code %d already exists.\n", customer.code);
         return;
     }
@@ -205,6 +206,20 @@ void insertOrdered(LinkedList *list, Customer customer) {
     printf("Customer successfully inserted!\n");
 }
 
+void listAllCustomers(LinkedList *list) {
+    if (list == NULL || *list == NULL) {
+        printf("No customers found.\n");
+        return;
+    }
+
+    Node *current = *list;
+
+    while (current != NULL) {
+        showOneCustomer(current->data);
+        current = current->next;
+    }
+}
+
 void persistListToFile(Node *list, const char *filename) {
     if (list == NULL) {
         return;
@@ -223,4 +238,16 @@ void persistListToFile(Node *list, const char *filename) {
     }
 
     fclose(file);
+}
+
+bool isDuplicateCode(Node *currentNode, int code) {
+    if (currentNode == NULL) {
+        return false;
+    }
+
+    if (currentNode->data.code == code) {
+        return true;
+    }
+
+    return false;
 }

@@ -85,7 +85,7 @@ int main() {
      insertOrdered(list, createCustomer());
      break;
    case 2:
-     printf("\n option (2): show all customers contacts\n");
+     listAllCustomers(list);
      break;
    case 3:
      searchCustomerById(list);
