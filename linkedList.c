@@ -12,6 +12,7 @@ struct node {
 
 typedef struct node Node;
 
+void persistListToFile(Node *list, const char *filename);
 
 LinkedList *loadPreexistingList(const char *filename) {
     FILE *file = fopen(filename, "rb");
@@ -59,7 +60,7 @@ LinkedList *loadPreexistingList(const char *filename) {
 }
 
 
-LinkedList* searchCustomerById(LinkedList *list){
+LinkedList *searchCustomerById(LinkedList *list){
 
     if(list == NULL){
         exit(EXIT_FAILURE);
@@ -71,6 +72,7 @@ LinkedList* searchCustomerById(LinkedList *list){
     getchar();
 
     Node *no = *list;
+    LinkedList *foundNode = NULL;
 
     while(no != NULL && no->data.code != searchedId ){
         no = no->next;
@@ -82,7 +84,8 @@ LinkedList* searchCustomerById(LinkedList *list){
     else{
         printf("\n user found");
         showOneCustomer(no->data);
-        return no;
+        *foundNode = no;
+        return foundNode;
     }
 
 
@@ -136,7 +139,7 @@ void searchCustomersByName(LinkedList *list){
 
  void editCustomer(LinkedList *list){
 
-   LinkedList userFound = searchCustomerById(list);
+   LinkedList *userFound = searchCustomerById(list);
 
    if(userFound != NULL){
         // Igor please put the dialog that you are gonna create here :)
@@ -157,4 +160,67 @@ void showOneCustomer(Customer customer){
     printf("\n customer's email: %s", customer.email);
     printf("\n customer's telephone: %s", customer.telephone);
 
+}
+
+void insertOrdered(LinkedList *list, Customer customer) {
+
+    if (list == NULL) {
+        printf("Invalid list pointer.\n");
+        return;
+    }
+
+    Node *current = *list;
+    Node *previous = NULL;
+
+    while (current != NULL && current->data.code < customer.code) {
+        previous = current;
+        current = current->next;
+    }
+
+    if (current != NULL && current->data.code == customer.code) {
+        printf("Customer with code %d already exists.\n", customer.code);
+        return;
+    }
+
+    Node *newNode = malloc(sizeof(Node));
+
+    if (newNode == NULL) {
+        printf("Failed to allocate memory.\n");
+        return;
+    }
+
+    newNode->data = customer;
+    newNode->next = current;
+
+    if (previous == NULL) {
+        *list = newNode;
+    }
+
+    else {
+        previous->next = newNode;
+    }
+
+    persistListToFile(*list, "contacts.dat");
+
+    printf("Customer successfully inserted!\n");
+}
+
+void persistListToFile(Node *list, const char *filename) {
+    if (list == NULL) {
+        return;
+    }
+
+    FILE *file = fopen(filename, "wb");
+    if (file == NULL) {
+        printf("Failed to open file %s for writing.\n", filename);
+        exit(EXIT_FAILURE);
+    }
+
+    Node *current = list;
+    while (current != NULL) {
+        fwrite(&current->data, sizeof(Customer), 1, file);
+        current = current->next;
+    }
+
+    fclose(file);
 }

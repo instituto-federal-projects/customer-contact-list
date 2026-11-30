@@ -1,6 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "linkedList.h"
+
+int showMenu();
+int selectOption(void);
+Customer createCustomer();
 
  int showMenu(){
 
@@ -14,8 +19,9 @@
     printf("\n option (6): remove customer");
     printf("\n option (7): save and exit");
 
-    return selectOption();
+    int option = selectOption();
 
+    return option;
     }
 
 
@@ -76,7 +82,7 @@ int main() {
     switch(option){
 
    case 1:
-     printf("\n option (1): insert customer's contact\n");
+     insertOrdered(list, createCustomer());
      break;
    case 2:
      printf("\n option (2): show all customers contacts\n");
@@ -106,4 +112,38 @@ int main() {
 
 
     return 0;
+}
+
+Customer createCustomer() {
+    Customer newCustomer;
+
+    printf("\nEnter customer code: ");
+    scanf("%d", &newCustomer.code);
+    getchar(); // Consume the newline character left by scanf
+
+    printf("Enter customer name: ");
+    fgets(newCustomer.name, sizeof(newCustomer.name), stdin);
+    newCustomer.name[strcspn(newCustomer.name, "\n")] = '\0'; // Remove newline character
+
+    printf("Enter customer company: ");
+    fgets(newCustomer.company, sizeof(newCustomer.company), stdin);
+    newCustomer.company[strcspn(newCustomer.company, "\n")] = '\0';
+
+    printf("Enter customer department: ");
+    fgets(newCustomer.department, sizeof(newCustomer.department), stdin);
+    newCustomer.department[strcspn(newCustomer.department, "\n")] = '\0';
+
+    printf("Enter customer telephone: ");
+    fgets(newCustomer.telephone, sizeof(newCustomer.telephone), stdin);
+    newCustomer.telephone[strcspn(newCustomer.telephone, "\n")] = '\0';
+
+    printf("Enter customer cellphone: ");
+    fgets(newCustomer.cellphone, sizeof(newCustomer.cellphone), stdin);
+    newCustomer.cellphone[strcspn(newCustomer.cellphone, "\n")] = '\0';
+
+    printf("Enter customer email: ");
+    fgets(newCustomer.email, sizeof(newCustomer.email), stdin);
+    newCustomer.email[strcspn(newCustomer.email, "\n")] = '\0';
+
+    return newCustomer;
 }
