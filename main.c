@@ -2,10 +2,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include "linkedList.h"
+#include "myValidationLib.h"
 
 int showMenu();
 int selectOption(void);
 Customer createCustomer();
+bool validateCustomer(Customer *customer, const char *codeInput);
 
  int showMenu(){
 
@@ -116,10 +118,10 @@ int main() {
 
 Customer createCustomer() {
     Customer newCustomer;
+    char input[100];
 
     printf("\nEnter customer code: ");
-    scanf("%d", &newCustomer.code);
-    getchar(); // Consume the newline character left by scanf
+    fgets(input, sizeof(input), stdin);
 
     printf("Enter customer name: ");
     fgets(newCustomer.name, sizeof(newCustomer.name), stdin);
@@ -145,5 +147,46 @@ Customer createCustomer() {
     fgets(newCustomer.email, sizeof(newCustomer.email), stdin);
     newCustomer.email[strcspn(newCustomer.email, "\n")] = '\0';
 
+    if (!validateCustomer(&newCustomer, input)) {
+        printf("Invalid customer data. Please try again.\n");
+        return createCustomer();
+    }
+
     return newCustomer;
+}
+
+bool validateCustomer(Customer *customer, const char *codeInput) {
+    bool isValid = true;
+
+    if (!isValidCode(atoi(codeInput))) {
+        printf("Invalid code. It must be a positive integer.\n");
+        isValid = false;
+    } else {
+        customer->code = atoi(codeInput);
+    }
+    if (!isValidName(customer->name)) {
+        printf("Invalid name. It cannot be empty.\n");
+        isValid = false;
+    }
+    if (!isValidName(customer->company)) {
+        printf("Invalid company name. It cannot be empty.\n");
+        isValid = false;
+    }
+    if(!isValidName(customer->department)) {
+        printf("Invalid department name. It cannot be empty.\n");
+        isValid = false;
+    }
+    if (!isValidTelephone(customer->telephone)) {
+        printf("Invalid telephone. It must contain only digits.\n");
+        isValid = false;
+    }
+    if (!isValidCellphone(customer->cellphone)) {
+        printf("Invalid cellphone. It must contain exactly 11 digits.\n");
+        isValid = false;
+    }
+    if (!isValidEmail(customer->email)) {
+        printf("Invalid email. It must contain '@' and '.'.\n");
+        isValid = false;
+    }
+    return isValid;
 }
