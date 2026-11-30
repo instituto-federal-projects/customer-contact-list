@@ -15,6 +15,9 @@ typedef struct node Node;
 void persistListToFile(Node *list, const char *filename);
 bool isDuplicateCode(Node *currentNode, int code);
 
+/// @brief Loads a preexisting list of customers from a file
+/// @param filename 
+/// @return pointer to the loaded list or NULL if the file could not be opened
 LinkedList *loadPreexistingList(const char *filename) {
     FILE *file = fopen(filename, "rb");
 
@@ -60,7 +63,9 @@ LinkedList *loadPreexistingList(const char *filename) {
     return list;
 }
 
-
+/// @brief searches for a customer by ID in the linked list and returns a pointer to the node if found
+/// @param list 
+/// @return pointer to the found node or NULL if not found
 LinkedList *searchCustomerById(LinkedList *list){
 
     if(list == NULL){
@@ -92,7 +97,8 @@ LinkedList *searchCustomerById(LinkedList *list){
 
 }
 
-
+/// @brief searches for customers by name in the linked list and displays their details if found
+/// @param list 
 void searchCustomersByName(LinkedList *list){
    if(list == NULL){
         exit(EXIT_FAILURE);
@@ -137,7 +143,8 @@ void searchCustomersByName(LinkedList *list){
    }
 }
 
-
+ /// @brief edits the information of an existing customer
+ /// @param list 
  void editCustomer(LinkedList *list){
 
    LinkedList *userFound = searchCustomerById(list);
@@ -150,7 +157,8 @@ void searchCustomersByName(LinkedList *list){
 
  }
 
-
+/// @brief shows the details of a single customer
+/// @param customer 
 void showOneCustomer(Customer customer){
 
     printf("\n\n--- details from the customer (%d)", customer.code);
@@ -163,6 +171,9 @@ void showOneCustomer(Customer customer){
 
 }
 
+/// @brief Inserts a new customer into the linked list in an ordered manner based on the customer code. If a customer with the same code already exists, it will not insert the new customer and will print a message indicating that the customer already exists. After insertion, it persists the updated list to a file named "contacts.dat".
+/// @param list 
+/// @param customer 
 void insertOrdered(LinkedList *list, Customer customer) {
 
     if (list == NULL) {
@@ -206,6 +217,8 @@ void insertOrdered(LinkedList *list, Customer customer) {
     printf("Customer successfully inserted!\n");
 }
 
+/// @brief lists all customers in the linked list
+/// @param list 
 void listAllCustomers(LinkedList *list) {
     if (list == NULL || *list == NULL) {
         printf("No customers found.\n");
@@ -220,6 +233,9 @@ void listAllCustomers(LinkedList *list) {
     }
 }
 
+/// @brief Persists the linked list to a file
+/// @param list 
+/// @param filename 
 void persistListToFile(Node *list, const char *filename) {
     if (list == NULL) {
         return;
@@ -240,6 +256,10 @@ void persistListToFile(Node *list, const char *filename) {
     fclose(file);
 }
 
+/// @brief Checks if a customer with the given code already exists in the list
+/// @param currentNode 
+/// @param code 
+/// @return boolean indicating whether a duplicate code exists
 bool isDuplicateCode(Node *currentNode, int code) {
     if (currentNode == NULL) {
         return false;
