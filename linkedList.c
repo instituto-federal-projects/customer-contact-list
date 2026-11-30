@@ -233,6 +233,25 @@ void listAllCustomers(LinkedList *list) {
     }
 }
 
+/// @brief frees the memory allocated for the linked list and sets the list pointer to NULL
+/// @param list 
+void freeList(LinkedList *list) {
+    if (list == NULL && *list == NULL) {
+        return;
+    }
+
+    Node *current = *list;
+    Node *nextNode;
+
+    while (current != NULL) {
+        nextNode = current->next;
+        free(current);
+        current = nextNode;
+    }
+
+    *list = NULL;
+}
+
 /// @brief Persists the linked list to a file
 /// @param list 
 /// @param filename 

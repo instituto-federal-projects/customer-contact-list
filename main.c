@@ -110,9 +110,7 @@ int main() {
 
     }
 
-
-
-
+    freeList(list);
     return 0;
 }
 
