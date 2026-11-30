@@ -70,34 +70,40 @@ int main() {
 
     int option = showMenu();
 
+    while(option != 7){
 
+    system("cls");
     switch(option){
+
    case 1:
-     printf("\n option (1): insert customer's contact");
+     printf("\n option (1): insert customer's contact\n");
      break;
    case 2:
-     printf("\n option (2): show all customers contacts");
+     printf("\n option (2): show all customers contacts\n");
      break;
    case 3:
-     searchById(list);
+     searchUserById(list);
      break;
    case 4:
-     printf("\n option (4): search by name");
+     searchUsersByName(list);
      break;
-
    case 5:
-      printf("\n option (5): edit customer");
+      printf("\n option (5): edit customer\n");
       break;
-
    case 6:
-     printf("\n option (6): remove customer");
-     break;
-
-   case 7:
-     printf("\n option (7): save and exit");
+     printf("\n option (6): remove customer\n");
      break;
 
     }
+
+    system("pause");
+    system("cls");
+    option = showMenu();
+
+    }
+
+
+
 
     return 0;
 }

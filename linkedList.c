@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "linkedList.h"
+#include "myStringLib.h"
+
+
 
 struct node {
     Customer data;
@@ -56,7 +60,7 @@ LinkedList *loadPreexistingList(const char *filename) {
 }
 
 
-void searchById(LinkedList *list){
+void searchUserById(LinkedList *list){
 
     if(list == NULL){
         exit(EXIT_FAILURE);
@@ -65,6 +69,7 @@ void searchById(LinkedList *list){
     int searchedId;
     printf("\n Please digit a id to search an user in our database:");
     scanf("%d", &searchedId);
+    getchar();
 
     Node *no = *list;
 
@@ -72,7 +77,7 @@ void searchById(LinkedList *list){
         no = no->next;
     }
     if(no == NULL){
-        printf("\n Unfortunately we can't find the user with the code that you have written. Please digit a different code");
+        printf("\n Unfortunately we can't find the user with the code that you have just written. Please digit a different code\n\n");
         return;
     }
     else{
@@ -83,6 +88,52 @@ void searchById(LinkedList *list){
 
 
 }
+
+
+void searchUsersByName(LinkedList *list){
+   if(list == NULL){
+        exit(EXIT_FAILURE);
+    };
+
+    int counter = 0;
+    char searchedName[50];
+    printf("\nPlease digit a name to search users in our database:");
+
+    fgets(searchedName, sizeof(searchedName), stdin);
+    searchedName[strcspn(searchedName, "\n")] = '\0';
+
+    while(searchedName[0] == '\0'){
+        printf("\nPlease digit a valid user name:");
+        fgets(searchedName, sizeof(searchedName), stdin);
+        searchedName[strcspn(searchedName, "\n")] = '\0';
+    }
+
+    Node *no = *list;
+
+    toLowerCase(searchedName);
+
+   while(no != NULL){
+
+    char lowerCaseNameFromDatabase[50];
+
+    strcpy(lowerCaseNameFromDatabase, no->data.name);
+    toLowerCase(lowerCaseNameFromDatabase);
+
+      if(strstr(lowerCaseNameFromDatabase, searchedName) != NULL){
+           counter++;
+           showOneCustomer(no->data);
+      }
+
+        no = no->next;
+
+   }
+
+   if(counter == 0){
+    printf("\nWe didn't find any user with this name :( \n\n");
+    return;
+   }
+}
+
 
 
 void showOneCustomer(Customer customer){

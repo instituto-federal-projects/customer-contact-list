@@ -14,4 +14,6 @@ LinkedList *loadPreexistingList(const char *filename);
 
 void showOneCustomer(Customer customer);
 
-void searchById();
+void searchUserById(LinkedList *list);
+
+void searchUsersByName(LinkedList *list);
