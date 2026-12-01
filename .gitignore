@@ -1,8 +1,7 @@
-*.cbp
 *.depend
 *.layout
 bin/
 obj/
 
-contacts.bat
+contacts.dat
 main

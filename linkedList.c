@@ -106,7 +106,7 @@ void searchCustomersByName(LinkedList *list){
     };
 
     int counter = 0;
-    char searchedName[50];
+    char searchedName[50]; 
     printf("\nPlease digit a name to search users in our database:");
 
     fgets(searchedName, sizeof(searchedName), stdin);

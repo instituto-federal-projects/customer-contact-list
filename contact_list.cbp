@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CodeBlocks_project_file>
+    <Project>
+        <Option title="contact_list"/>
+        <Option pch_mode="2"/>
+        <Option compiler="gcc"/>
+        <Option use_mingw32="0"/>
+        <Option gcc_enable_pch="0"/>
+        <Option project_unity="0"/>
+
+        <Build>
+            <Target title="Debug">
+                <Option output="bin/Debug/contact_list"/>
+                <Option type="1"/>
+                <Option compiler="gcc"/>
+                <Option createStaticLib="0"/>
+                <Option host_application=""/>
+                <Option compilerOptions="-Wall -Wextra -Wpedantic -std=c11"/>
+                <Option linkerOptions=""/>
+                <Option working_dir="."/>
+                <Option objectOutput="obj/Debug/"/>
+                <Option prefixAuto="0"/>
+                <Option extensionAuto="0"/>
+                <Option useCustomMakefile="0"/>
+                <Option customMakefile=""/>
+                <Option ccToolchain="gcc"/>
+            </Target>
+
+            <Target title="Release">
+                <Option output="bin/Release/contact_list"/>
+                <Option type="1"/>
+                <Option compiler="gcc"/>
+                <Option createStaticLib="0"/>
+                <Option host_application=""/>
+                <Option compilerOptions="-Wall -Wextra -Wpedantic -std=c11 -O2"/>
+                <Option linkerOptions=""/>
+                <Option working_dir="."/>
+                <Option objectOutput="obj/Release/"/>
+                <Option prefixAuto="0"/>
+                <Option extensionAuto="0"/>
+                <Option useCustomMakefile="0"/>
+                <Option customMakefile=""/>
+                <Option ccToolchain="gcc"/>
+            </Target>
+        </Build>
+
+        <Compiler>
+            <Add option="-Wall"/>
+            <Add option="-Wextra"/>
+            <Add option="-Wpedantic"/>
+            <Add option="-std=c11"/>
+        </Compiler>
+
+        <Unit filename="main.c"/>
+        <Unit filename="linkedList.c"/>
+        <Unit filename="myStringLib.c"/>
+        <Unit filename="myValidationLib.c"/>
+
+        <Unit filename="linkedList.h">
+            <Option compile="0"/>
+        </Unit>
+        <Unit filename="myStringLib.h">
+            <Option compile="0"/>
+        </Unit>
+        <Unit filename="myValidationLib.h">
+            <Option compile="0"/>
+        </Unit>
+
+        <Extensions/>
+    </Project>
+</CodeBlocks_project_file>

@@ -1,3 +1,5 @@
+#include <stdbool.h>
+
 bool isValidCode(int code);
 bool isValidName(const char *name);
 bool isValidTelephone(const char *telephone);
