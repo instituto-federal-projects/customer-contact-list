@@ -13,7 +13,6 @@ struct node {
 
 typedef struct node Node;
 
-void persistListToFile(Node *list, const char *filename);
 bool isDuplicateCode(Node *currentNode, int code);
 
 /// @brief Loads a preexisting list of customers from a file

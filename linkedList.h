@@ -25,3 +25,5 @@ void insertOrdered(LinkedList *list, Customer customer);
 void listAllCustomers(LinkedList *list);
 
 void freeList(LinkedList *list);
+
+void persistListToFile(LinkedList list, const char *filename);

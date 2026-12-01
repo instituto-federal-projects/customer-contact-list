@@ -111,6 +111,7 @@ int main() {
 
     }
 
+    persistListToFile(*list, "contacts.dat");
     freeList(list);
     return 0;
 }
