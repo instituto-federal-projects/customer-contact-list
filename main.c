@@ -3,13 +3,16 @@
 #include <string.h>
 #include <stdbool.h>
 #include "linkedList.h"
-#include "myValidationLib.h"
+
 
 int showMenu();
 int selectOption(void);
 Customer createCustomer();
 bool validateCustomer(Customer *customer, const char *codeInput);
 
+
+/// @brief shows the menu option to the user
+/// @return the number of the user's choice
  int showMenu(){
 
     printf("\n\n ----- Welcome to the list of contact customer from our company -------");
@@ -28,6 +31,9 @@ bool validateCustomer(Customer *customer, const char *codeInput);
     }
 
 
+
+/// @brief shows the input to the user do their choice
+/// @return the number of the user's choice
 int selectOption(void) {
     int selectedOptionNumber = 0;
     int inputStatus = 0;
@@ -100,21 +106,27 @@ int main() {
       editCustomer(list);
       break;
    case 6:
-     printf("\n option (6): remove customer\n");
+     deleteCustomer(list);
      break;
 
     }
 
+    printf("\n\n ========== ");
     system("pause");
     system("cls");
     option = showMenu();
 
     }
 
+    printf("saving data");
+    persistListToFile(*list,"contacts.dat");
     freeList(list);
     return 0;
 }
 
+
+/// @brief creates the user and their data
+/// @return the own user
 Customer createCustomer() {
     Customer newCustomer;
     char input[100];
@@ -154,38 +166,3 @@ Customer createCustomer() {
     return newCustomer;
 }
 
-bool validateCustomer(Customer *customer, const char *codeInput) {
-    bool isValid = true;
-
-    if (!isValidCode(atoi(codeInput))) {
-        printf("Invalid code. It must be a positive integer.\n");
-        isValid = false;
-    } else {
-        customer->code = atoi(codeInput);
-    }
-    if (!isValidName(customer->name)) {
-        printf("Invalid name. It cannot be empty.\n");
-        isValid = false;
-    }
-    if (!isValidName(customer->company)) {
-        printf("Invalid company name. It cannot be empty.\n");
-        isValid = false;
-    }
-    if(!isValidName(customer->department)) {
-        printf("Invalid department name. It cannot be empty.\n");
-        isValid = false;
-    }
-    if (!isValidTelephone(customer->telephone)) {
-        printf("Invalid telephone. It must contain only digits.\n");
-        isValid = false;
-    }
-    if (!isValidCellphone(customer->cellphone)) {
-        printf("Invalid cellphone. It must contain exactly 11 digits.\n");
-        isValid = false;
-    }
-    if (!isValidEmail(customer->email)) {
-        printf("Invalid email. It must contain '@' and '.'.\n");
-        isValid = false;
-    }
-    return isValid;
-}

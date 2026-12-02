@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include "linkedList.h"
 #include "myStringLib.h"
+#include "myValidationLib.h"
 
 
 struct node {
@@ -11,13 +12,27 @@ struct node {
     struct node *next;
 };
 
-typedef struct node Node;
 
-void persistListToFile(Node *list, const char *filename);
 bool isDuplicateCode(Node *currentNode, int code);
 
+
+/// @brief Shows a dialog for the user to choose whether they agree with the action.
+/// @param allows to write a phrase in the dialog.
+bool showDialog(char dialogText[200]){
+
+int choice;
+printf("\n\n%s",dialogText);
+printf("\nPlease digit (1) for YES and (0) for NO: ");
+scanf("%d", &choice);
+getchar();
+
+return choice == 1 ? true : false;
+
+}
+
+
 /// @brief Loads a preexisting list of customers from a file
-/// @param filename 
+/// @param filename
 /// @return pointer to the loaded list or NULL if the file could not be opened
 LinkedList *loadPreexistingList(const char *filename) {
     FILE *file = fopen(filename, "rb");
@@ -65,9 +80,9 @@ LinkedList *loadPreexistingList(const char *filename) {
 }
 
 /// @brief searches for a customer by ID in the linked list and returns a pointer to the node if found
-/// @param list 
+/// @param list
 /// @return pointer to the found node or NULL if not found
-LinkedList *searchCustomerById(LinkedList *list){
+LinkedList searchCustomerById(LinkedList *list){
 
     if(list == NULL){
         exit(EXIT_FAILURE);
@@ -78,8 +93,7 @@ LinkedList *searchCustomerById(LinkedList *list){
     scanf("%d", &searchedId);
     getchar();
 
-    Node *no = *list;
-    LinkedList *foundNode = NULL;
+    LinkedList no = *list;
 
     while(no != NULL && no->data.code != searchedId ){
         no = no->next;
@@ -91,22 +105,21 @@ LinkedList *searchCustomerById(LinkedList *list){
     else{
         printf("\n user found");
         showOneCustomer(no->data);
-        *foundNode = no;
-        return foundNode;
+        return no;
     }
 
 
 }
 
 /// @brief searches for customers by name in the linked list and displays their details if found
-/// @param list 
+/// @param list
 void searchCustomersByName(LinkedList *list){
    if(list == NULL){
         exit(EXIT_FAILURE);
     };
 
     int counter = 0;
-    char searchedName[50]; 
+    char searchedName[50];
     printf("\nPlease digit a name to search users in our database:");
 
     fgets(searchedName, sizeof(searchedName), stdin);
@@ -144,22 +157,124 @@ void searchCustomersByName(LinkedList *list){
    }
 }
 
+
+/// @brief deletes the information of an existing customer
+ /// @param list
+void deleteCustomer(LinkedList *list) {
+
+    if (list == NULL || *list == NULL) {
+        printf("The list is empty.\n");
+        return;
+    }
+
+    LinkedList userFound = searchCustomerById(list);
+
+    // Check whether the customer exists
+    if (userFound == NULL) {
+        return;
+    }
+
+    if (showDialog("Are you sure you want to delete this customer?")) {
+
+        Node *before = NULL;
+        Node *no = *list;
+
+        // Find the node to delete
+        while (no != NULL && no != userFound) {
+            before = no;
+            no = no->next;
+        }
+
+        if (no == NULL) {
+            printf("Customer not found.\n");
+            return;
+        }
+
+        // If the node is the head
+        if (before == NULL) {
+            *list = no->next;
+        }
+        else {
+            before->next = no->next;
+        }
+
+        free(no);
+
+        persistListToFile(*list, "contacts.dat");
+
+        printf("\nCustomer successfully deleted!");
+
+    }
+    else {
+        printf("\nOperation canceled.");
+    }
+}
+
+
+
  /// @brief edits the information of an existing customer
- /// @param list 
+ /// @param list
  void editCustomer(LinkedList *list){
 
-   LinkedList *userFound = searchCustomerById(list);
+   LinkedList userFound = searchCustomerById(list);
 
    if(userFound != NULL){
-        // Igor please put the dialog that you are gonna create here :)
-    printf("\n\nDo you have sure that you want to update this customer?");
-    printf("please digit 0 for no and 1 for yes");
+
+
+
+    if(showDialog("Do you have sure that you want to update this customer?")){
+
+    Customer newCustomer;
+
+    printf("\n\nEnter customer name: ");
+    fgets(newCustomer.name, sizeof(newCustomer.name), stdin);
+    newCustomer.name[strcspn(newCustomer.name, "\n")] = '\0'; // Remove newline character
+
+    printf("Enter customer company: ");
+    fgets(newCustomer.company, sizeof(newCustomer.company), stdin);
+    newCustomer.company[strcspn(newCustomer.company, "\n")] = '\0';
+
+    printf("Enter customer department: ");
+    fgets(newCustomer.department, sizeof(newCustomer.department), stdin);
+    newCustomer.department[strcspn(newCustomer.department, "\n")] = '\0';
+
+    printf("Enter customer telephone: ");
+    fgets(newCustomer.telephone, sizeof(newCustomer.telephone), stdin);
+    newCustomer.telephone[strcspn(newCustomer.telephone, "\n")] = '\0';
+
+    printf("Enter customer cellphone: ");
+    fgets(newCustomer.cellphone, sizeof(newCustomer.cellphone), stdin);
+    newCustomer.cellphone[strcspn(newCustomer.cellphone, "\n")] = '\0';
+
+    printf("Enter customer email: \n\n");
+    fgets(newCustomer.email, sizeof(newCustomer.email), stdin);
+    newCustomer.email[strcspn(newCustomer.email, "\n")] = '\0';
+
+    if (!validateCustomer(&newCustomer,NULL)) {
+        printf("Invalid customer data. Please try again.\n");
+        return editCustomer(list);
+    }
+
+  strcpy(userFound->data.name, newCustomer.name);
+  strcpy(userFound->data.cellphone, newCustomer.cellphone);
+  strcpy(userFound->data.telephone, newCustomer.telephone);
+  strcpy(userFound->data.company, newCustomer.company);
+  strcpy(userFound->data.department, newCustomer.department);
+  strcpy(userFound->data.email, newCustomer.email);
+
+  printf("\n\nSuccess Edit :)");
+
+    }
+    else{
+        printf("\n operation canceled ");
+    }
+
    };
 
  }
 
 /// @brief shows the details of a single customer
-/// @param customer 
+/// @param customer
 void showOneCustomer(Customer customer){
 
     printf("\n\n--- details from the customer (%d)", customer.code);
@@ -173,8 +288,8 @@ void showOneCustomer(Customer customer){
 }
 
 /// @brief Inserts a new customer into the linked list in an ordered manner based on the customer code. If a customer with the same code already exists, it will not insert the new customer and will print a message indicating that the customer already exists. After insertion, it persists the updated list to a file named "contacts.dat".
-/// @param list 
-/// @param customer 
+/// @param list
+/// @param customer
 void insertOrdered(LinkedList *list, Customer customer) {
 
     if (list == NULL) {
@@ -219,7 +334,7 @@ void insertOrdered(LinkedList *list, Customer customer) {
 }
 
 /// @brief lists all customers in the linked list
-/// @param list 
+/// @param list
 void listAllCustomers(LinkedList *list) {
     if (list == NULL || *list == NULL) {
         printf("No customers found.\n");
@@ -234,8 +349,11 @@ void listAllCustomers(LinkedList *list) {
     }
 }
 
+
+
+
 /// @brief frees the memory allocated for the linked list and sets the list pointer to NULL
-/// @param list 
+/// @param list
 void freeList(LinkedList *list) {
     if (list == NULL && *list == NULL) {
         return;
@@ -254,8 +372,8 @@ void freeList(LinkedList *list) {
 }
 
 /// @brief Persists the linked list to a file
-/// @param list 
-/// @param filename 
+/// @param list
+/// @param filename
 void persistListToFile(Node *list, const char *filename) {
     if (list == NULL) {
         return;
@@ -277,8 +395,8 @@ void persistListToFile(Node *list, const char *filename) {
 }
 
 /// @brief Checks if a customer with the given code already exists in the list
-/// @param currentNode 
-/// @param code 
+/// @param currentNode
+/// @param code
 /// @return boolean indicating whether a duplicate code exists
 bool isDuplicateCode(Node *currentNode, int code) {
     if (currentNode == NULL) {
@@ -291,3 +409,51 @@ bool isDuplicateCode(Node *currentNode, int code) {
 
     return false;
 }
+
+
+/// @brief Checks if customer's data  is valid
+/// @param Customer's data (without code)
+/// @param code
+/// @return true if the customer's data is valid or false if is not valid
+bool validateCustomer(Customer *customer, const char *codeInput) {
+    bool isValid = true;
+
+
+    if(codeInput != NULL){
+
+         if (!isValidCode(atoi(codeInput))) {
+        printf("Invalid code. It must be a positive integer.\n");
+        isValid = false;
+    } else {
+        customer->code = atoi(codeInput);
+    }
+
+    }
+
+    if (!isValidName(customer->name)) {
+        printf("Invalid name. It cannot be empty.\n");
+        isValid = false;
+    }
+    if (!isValidName(customer->company)) {
+        printf("Invalid company name. It cannot be empty.\n");
+        isValid = false;
+    }
+    if(!isValidName(customer->department)) {
+        printf("Invalid department name. It cannot be empty.\n");
+        isValid = false;
+    }
+    if (!isValidTelephone(customer->telephone)) {
+        printf("Invalid telephone. It must contain only digits.\n");
+        isValid = false;
+    }
+    if (!isValidCellphone(customer->cellphone)) {
+        printf("Invalid cellphone. It must contain exactly 11 digits.\n");
+        isValid = false;
+    }
+    if (!isValidEmail(customer->email)) {
+        printf("Invalid email. It must contain '@' and '.'.\n");
+        isValid = false;
+    }
+    return isValid;
+}
+
