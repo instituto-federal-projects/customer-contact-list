@@ -2,6 +2,7 @@
 *.layout
 bin/
 obj/
-
+*.cbp
+.objs
 contacts.dat
 main

@@ -9,12 +9,13 @@ typedef struct customer {
 } Customer;
 
 typedef struct node* LinkedList;
+typedef struct node Node;
 
 LinkedList *loadPreexistingList(const char *filename);
 
 void showOneCustomer(Customer customer);
 
-LinkedList *searchCustomerById(LinkedList *list);
+Node *searchCustomerById(LinkedList *list);
 
 void searchCustomersByName(LinkedList *list);
 
@@ -27,3 +28,6 @@ void listAllCustomers(LinkedList *list);
 void freeList(LinkedList *list);
 
 void persistListToFile(LinkedList list, const char *filename);
+bool validateCustomer(Customer *customer, const char *codeInput);
+
+void deleteCustomer(LinkedList *list);
